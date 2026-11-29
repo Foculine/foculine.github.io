@@ -1,6 +1,6 @@
-@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../assets/fonts/inter-Regular.woff) format("woff")}
-@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../assets/fonts/inter-SemiBold.woff) format("woff")}
-@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../assets/fonts/inter-Bold.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(inter-Regular.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(inter-SemiBold.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(inter-Bold.woff) format("woff")}
 :root{--navy:#102238;--navy2:#1a3150;--mint:#75D5A1;--mintdk:#1d6e47;--off:#F4F6F8;--slate:#526273;--ink:#1c2b3a;--line:#d9e0e7;--fail:#f6d4cf;--failt:#8a2f26;--r:12px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
