@@ -1,11 +1,13 @@
 /*
  * Foculine analytics: Google Analytics 4 (gtag.js), loaded ONLY after the visitor accepts.
  *
- * >>> TO ENABLE: replace the placeholder below with your real GA4 Measurement ID (G-XXXXXXXXXX).
- * >>> While the placeholder is in place this file does nothing: no banner, no script, no storage.
+ * Two ways to run Google tracking (the file uses exactly ONE, never both):
+ *   1. Google Tag Manager (default here): set gtmId. Events are pushed to dataLayer; you build the GA4 tags in GTM.
+ *   2. Direct GA4 (gtag.js): leave gtmId empty ('') and set measurementId to your G- ID.
+ * If both IDs are empty/placeholder this file does nothing: no banner, no script, no storage.
  *
  * Privacy rules enforced here:
- *  - gtag.js is not requested until consent is granted.
+ *  - Google's script (GTM or gtag.js) is not requested until consent is granted.
  *  - Nothing is recorded before consent. Events are dropped, not queued.
  *  - Event parameters are fixed, non-personal labels (button location, file name, section name).
  *  - This file never sends a "purchase" or "refund" event. Only Gumroad can confirm a sale
@@ -17,7 +19,8 @@
   window.__foculineAnalytics = true;
 
   var CONFIG = {
-    measurementId: 'G-XXXXXXXXXX',             // <-- REPLACE with your GA4 Measurement ID
+    gtmId: 'GTM-5CF2S6RF',                     // Google Tag Manager container. Use '' to switch to direct GA4
+    measurementId: 'G-XXXXXXXXXX',             // direct GA4 only (used when gtmId is ''): REPLACE with your G- ID
     gumroadDomains: ['gumroad.com'],           // cross-domain linker (checkout)
     consentKey: 'foculine_consent_v1',
     productId: 'junior-qa-portfolio-kit',
@@ -25,7 +28,11 @@
   };
 
   var ID = CONFIG.measurementId;
-  var CONFIGURED = /^G-[A-Z0-9]{6,12}$/.test(ID) && !/^G-X+$/.test(ID);
+  var GTM_ID = CONFIG.gtmId;
+  var GTM_OK = /^GTM-[A-Z0-9]{4,10}$/.test(GTM_ID);
+  var GA_OK = /^G-[A-Z0-9]{6,12}$/.test(ID) && !/^G-X+$/.test(ID);
+  var MODE = GTM_OK ? 'gtm' : (GA_OK ? 'gtag' : 'off');   // never both: GTM wins
+  var CONFIGURED = MODE !== 'off';
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 
   var state = { granted: false, loaded: false, observers: [], sent: {}, lastClick: {} };
@@ -44,8 +51,21 @@
     if (state.lastClick[key] && now - state.lastClick[key] < 1000) return true;   // ignore double-clicks
     state.lastClick[key] = now; return false;
   }
-  function active() { return CONFIGURED && state.granted && state.loaded && typeof window.gtag === 'function'; }
-  function send(name, params) { if (active()) window.gtag('event', name, params || {}); }
+  function active() {
+    if (!(CONFIGURED && state.granted && state.loaded)) return false;
+    return MODE === 'gtm' ? Array.isArray(window.dataLayer) : typeof window.gtag === 'function';
+  }
+  function send(name, params) {
+    if (!active()) return;
+    if (MODE === 'gtm') {                       // GTM custom-event format: {event: name, ...parameters}
+      var o = { event: name };
+      params = params || {};
+      Object.keys(params).forEach(function (k) { if (k !== 'transport_type') o[k] = params[k]; });
+      window.dataLayer.push(o);
+    } else {
+      window.gtag('event', name, params || {});
+    }
+  }
   function clean(t, n) { return String(t || '').replace(/\s+/g, ' ').trim().slice(0, n || 100); }
 
   function locationOf(el) {
@@ -87,6 +107,28 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
     document.head.appendChild(s);
   }
+
+  function loadGTM() {
+    if (state.loaded) return;
+    state.loaded = true;
+    var existing = document.querySelector('script[src*="googletagmanager.com/gtm.js"]') ||
+      (window.google_tag_manager && window.google_tag_manager[GTM_ID]);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    if (existing) {                             // GTM already on the page: do not add a second copy
+      if (window.console) console.warn('[Foculine analytics] Tag Manager already on page; not loading it again.');
+      return;
+    }
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'
+    });
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+    document.head.appendChild(s);
+  }
+  function loadTracking() { if (MODE === 'gtm') loadGTM(); else loadGA(); }
 
   function expireCookie(name) {
     var host = window.location.hostname, p = '/';
@@ -240,13 +282,19 @@
 
   function grant() {
     state.granted = true;
-    if (!state.loaded) loadGA();
-    else if (typeof window.gtag === 'function') { delete window['ga-disable-' + ID]; window.gtag('consent', 'update', { analytics_storage: 'granted' }); }
+    if (!state.loaded) loadTracking();
+    else if (MODE === 'gtag' && typeof window.gtag === 'function') { delete window['ga-disable-' + ID]; window.gtag('consent', 'update', { analytics_storage: 'granted' }); }
     forwardUtm();
     observeAll();                               // report sections already in view, once
   }
   function withdraw() {
     state.granted = false;
+    if (MODE === 'gtm') {                       // a loaded container cannot be unloaded: stop, clean up, reload without it
+      clearGaCookies(); restoreLinks();
+      state.observers.forEach(function (o) { o.disconnect(); }); state.observers = [];
+      if (state.loaded) window.location.reload();
+      return;
+    }
     window['ga-disable-' + ID] = true;          // official GA opt-out switch
     if (state.loaded && typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: 'denied' });
     clearGaCookies();
