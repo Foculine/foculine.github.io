@@ -19,8 +19,8 @@
   window.__foculineAnalytics = true;
 
   var CONFIG = {
-    gtmId: 'GTM-5CF2S6RF',                     // Google Tag Manager container. Use '' to switch to direct GA4
-    measurementId: 'G-XXXXXXXXXX',             // direct GA4 only (used when gtmId is ''): REPLACE with your G- ID
+    gtmId: '',                                    // Google Tag Manager container. Use '' to switch to direct GA4
+    measurementId: 'G-0BWBKL8E4W',             // direct GA4 only (used when gtmId is ''): REPLACE with your G- ID
     gumroadDomains: ['gumroad.com'],           // cross-domain linker (checkout)
     consentKey: 'foculine_consent_v1',
     productId: 'junior-qa-portfolio-kit',
