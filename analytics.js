@@ -21,6 +21,7 @@
   var CONFIG = {
     gtmId: '',                                    // Google Tag Manager container. Use '' to switch to direct GA4
     measurementId: 'G-0BWBKL8E4W',             // direct GA4 only (used when gtmId is ''): REPLACE with your G- ID
+    metaPixelId: '1464927012503063',            // Meta (Facebook) Pixel ID. Use '' to switch it off
     gumroadDomains: ['gumroad.com'],           // cross-domain linker (checkout)
     consentKey: 'foculine_consent_v1',
     productId: 'junior-qa-portfolio-kit',
@@ -32,10 +33,12 @@
   var GTM_OK = /^GTM-[A-Z0-9]{4,10}$/.test(GTM_ID);
   var GA_OK = /^G-[A-Z0-9]{6,12}$/.test(ID) && !/^G-X+$/.test(ID);
   var MODE = GTM_OK ? 'gtm' : (GA_OK ? 'gtag' : 'off');   // never both: GTM wins
-  var CONFIGURED = MODE !== 'off';
+  var META_ID = CONFIG.metaPixelId;
+  var META_OK = /^[0-9]{10,20}$/.test(META_ID);
+  var CONFIGURED = MODE !== 'off' || META_OK;
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 
-  var state = { granted: false, loaded: false, observers: [], sent: {}, lastClick: {} };
+  var state = { granted: false, loaded: false, metaLoaded: false, observers: [], sent: {}, lastClick: {} };
 
   /* ---------- consent storage ---------- */
   function getChoice() {
@@ -56,6 +59,7 @@
     return MODE === 'gtm' ? Array.isArray(window.dataLayer) : typeof window.gtag === 'function';
   }
   function send(name, params) {
+    metaMirror(name);
     if (!active()) return;
     if (MODE === 'gtm') {                       // GTM custom-event format: {event: name, ...parameters}
       var o = { event: name };
@@ -128,7 +132,26 @@
     s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
     document.head.appendChild(s);
   }
-  function loadTracking() { if (MODE === 'gtm') loadGTM(); else loadGA(); }
+  /* ---------- Meta Pixel (loaded only after consent) ---------- */
+  function loadMeta() {
+    if (!META_OK || state.metaLoaded) return;
+    state.metaLoaded = true;
+    if (window.fbq) { if (window.console) console.warn('[Foculine analytics] Meta Pixel already on page; not loading it again.'); return; }
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = true; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', META_ID);
+    window.fbq('track', 'PageView');
+  }
+  function metaMirror(name) {
+    if (!(META_OK && state.granted && state.metaLoaded && typeof window.fbq === 'function')) return;
+    var item = { content_ids: [CONFIG.productId], content_name: CONFIG.productName, content_type: 'product' };
+    if (name === 'view_product') window.fbq('track', 'ViewContent', item);
+    else if (name === 'click_buy') window.fbq('track', 'InitiateCheckout', item);
+  }
+  function loadTracking() { if (MODE === 'gtm') loadGTM(); else if (MODE === 'gtag') loadGA(); }
 
   function expireCookie(name) {
     var host = window.location.hostname, p = '/';
@@ -139,7 +162,7 @@
   function clearGaCookies() {
     document.cookie.split(';').forEach(function (c) {
       var n = c.split('=')[0].trim();
-      if (n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid' || n.indexOf('_gat') === 0) expireCookie(n);
+      if (n === '_fbp' || n === '_fbc' || n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid' || n.indexOf('_gat') === 0) expireCookie(n);
     });
   }
 
@@ -264,8 +287,8 @@
     banner.setAttribute('aria-label', 'Analytics consent');
     banner.hidden = true;
     banner.innerHTML =
-      '<p class="consent__text"><strong>Can we count visits?</strong> With your permission we use Google Analytics to see which pages and buttons are used. ' +
-      'It sets cookies, and nothing is recorded unless you accept. We never collect names, emails or payment details. ' +
+      '<p class="consent__text"><strong>Can we count visits?</strong> With your permission we use Google Analytics and the Meta Pixel to see which pages and buttons are used and how our ads perform. ' +
+      'They set cookies, and nothing is recorded unless you accept. We never collect names, emails or payment details. ' +
       '<a href="privacy.html">Privacy notice</a></p>' +
       '<div class="consent__actions">' +
       '<button type="button" class="btn btn--sm" data-consent="granted">Accept analytics</button>' +
@@ -284,15 +307,16 @@
     state.granted = true;
     if (!state.loaded) loadTracking();
     else if (MODE === 'gtag' && typeof window.gtag === 'function') { delete window['ga-disable-' + ID]; window.gtag('consent', 'update', { analytics_storage: 'granted' }); }
+    loadMeta();
     forwardUtm();
     observeAll();                               // report sections already in view, once
   }
   function withdraw() {
     state.granted = false;
-    if (MODE === 'gtm') {                       // a loaded container cannot be unloaded: stop, clean up, reload without it
+    if (MODE === 'gtm' || state.metaLoaded) {                       // a loaded container cannot be unloaded: stop, clean up, reload without it
       clearGaCookies(); restoreLinks();
       state.observers.forEach(function (o) { o.disconnect(); }); state.observers = [];
-      if (state.loaded) window.location.reload();
+      if (state.loaded || state.metaLoaded) window.location.reload();
       return;
     }
     window['ga-disable-' + ID] = true;          // official GA opt-out switch
