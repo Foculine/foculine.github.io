@@ -77,6 +77,7 @@
     if (el.closest('.site-header')) return 'header';
     if (el.closest('.hero')) return 'hero';
     if (el.closest('.band')) return 'free_band';
+    if (el.closest('.cta-mid')) return 'mid_page';
     if (el.closest('.cmp')) return 'comparison_table';
     if (el.closest('.buy')) return 'pricing_panel';
     if (el.closest('footer')) return 'footer';

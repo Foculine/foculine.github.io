@@ -404,3 +404,18 @@ h2.wide{font-size:clamp(30px,4.7vw,56px);line-height:1.04;letter-spacing:-.038em
 /* price panel */
 .buy{border-radius:22px}
 .buy__price b{font-size:64px}
+
+/* ---------- conversion refinements ---------- */
+.facts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 13px;font-size:14.5px;color:#d5dee8;line-height:1.4}
+.hero__fine{margin-top:16px}
+.cta-mid{background:#e8f7ef;border-top:1px solid #c5e8d3;border-bottom:1px solid #c5e8d3}
+.cta-mid__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding-top:30px;padding-bottom:30px}
+.cta-mid p{flex:1 1 320px;font-size:18px;line-height:1.45;color:var(--navy);max-width:34em}
+.cta-mid__act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.cta-mid .textlink{color:var(--navy)}
+@media(max-width:640px){.cta-mid__act{flex:1 1 100%}.cta-mid__act .btn{width:100%}}
+.buy__value{margin:-6px 0 18px;font-size:15.5px;color:var(--mintdk);font-weight:600}
+.buy__assure{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:14.5px;color:var(--slate)}
+.buy__assure li{padding:0 0 0 22px;border:0;position:relative;font-size:14.5px;line-height:1.4}
+.buy__assure li::before{content:"";position:absolute;left:2px;top:6px;width:10px;height:6px;border-left:2.5px solid var(--mintdk);border-bottom:2.5px solid var(--mintdk);transform:rotate(-45deg)}
