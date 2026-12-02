@@ -233,3 +233,39 @@ footer .fine{max-width:48em}
 .doc p,.doc li{max-width:42em;margin:0 0 12px}
 .doc ul{padding-left:22px;margin:0 0 12px}
 .doc .todo{background:#fff6d6;border:1px solid #e8d48a;border-radius:8px;padding:2px 8px}
+
+/* ---------- phone refinements ---------- */
+.path .time{white-space:nowrap}
+@media(max-width:700px){
+  .path li{grid-template-columns:34px minmax(0,1fr) auto;padding:13px 0}
+  .path .bar{display:none}
+  .path .goal{grid-row:2}
+
+  /* comparison table becomes stacked cards: nothing is cut off or scrolls sideways */
+  .cmpwrap{overflow:visible;margin-top:28px}
+  .cmp{min-width:0;display:block;border:0;background:transparent;border-radius:0}
+  .cmp colgroup{display:none}
+  .cmp thead,.cmp tbody,.cmp tfoot,.cmp tr,.cmp th,.cmp td{display:block}
+  .cmp thead td,.cmp tfoot tr>td:first-child{display:none}
+  .cmp thead tr{display:grid;gap:12px}
+  .cmp thead th.col-free,.cmp thead th.col-kit{border:1px solid var(--line);border-radius:14px;padding:18px 18px 4px}
+  .cmp thead th.col-kit{border:2px solid var(--navy);background:#f1fbf5}
+  .cmp thead .price{margin:6px 0 12px}
+  .cmp tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden}
+  .cmp tbody th{padding:11px 16px;border-bottom:1px solid var(--line);font-size:15px}
+  .cmp tbody td{padding:11px 16px;border:0;font-size:15.5px;line-height:1.45}
+  .cmp tbody td.col-kit,.cmp tbody tr:last-child .col-kit{background:#f1fbf5;border:0}
+  .cmp tbody tr:last-child td,.cmp tbody tr:last-child th{border-bottom:0}
+  .cmp tbody tr:last-child th{border-bottom:1px solid var(--line)}
+  .cmp tbody td.col-free::before{content:"Free: ";font-weight:700;color:var(--mintdk)}
+  .cmp tbody td.col-kit::before{content:"Paid: ";font-weight:700;color:var(--navy)}
+  .cmp tfoot tr{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .cmp tfoot td,.cmp tfoot td.col-kit{padding:0;border:0;background:transparent}
+  .cmp tfoot td.col-kit{order:-1}
+}
+@media(max-width:640px){
+  /* shorter hero on phones: keep the first sample test case, drop the others */
+  .run .case ~ .case{display:none}
+  .run .case{border-bottom:0}
+  .hero__cta .btn{width:100%}
+}
