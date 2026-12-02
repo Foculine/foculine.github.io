@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>document.documentElement.className+=" js"</script>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="wrap">
@@ -38,6 +39,7 @@
       <a class="btn btn--sm" href="https://foculine.gumroad.com/l/junior-qa-portfolio-kit?wanted=true" rel="noopener">Get the kit, €12.90</a>
     </nav>
   </div>
+  <div class="progress" aria-hidden="true"><i id="pgbar"></i></div>
 </header>
 
 <main id="main">
@@ -45,7 +47,7 @@
 
 <section class="hero on-dark" aria-labelledby="hero-h">
   <div class="wrap hero__grid">
-    <div>
+    <div class="hero__copy">
       <h1 id="hero-h">You Know the QA Theory. Now Build the Confidence to Use It.</h1>
       <p class="lede">Test cases and bug reports make sense in a course. Then you face a real application and wonder where to begin. Foculine gives you a realistic online store to test, step by step, so you can practise the work before anyone depends on you to do it.</p>
       <div class="hero__cta">
@@ -54,17 +56,46 @@
       </div>
       <p class="hero__fine">One-time payment. No subscription. Checkout is handled by Gumroad.</p>
     </div>
-    <figure class="run" aria-label="Preview of starter test cases with blank result columns">
-      <div class="run__head"><span class="run__title">Test execution</span>
-        <span class="chips" aria-label="Status options"><span class="chip chip--pass">Pass</span><span class="chip chip--fail">Fail</span><span class="chip chip--blocked">Blocked</span></span></div>
-      <div class="case"><span class="case__id">TC-001</span><div><div class="case__title">Register with a valid email and password</div><p class="case__exp"><b>Expected:</b> The Sign in page opens and shows “Account created.” You are not signed in.</p></div>
-        <div class="case__fill"><div class="slot">What did you see?</div><div class="slot slot--status">Status</div></div></div>
-      <div class="case"><span class="case__id">TC-014</span><div><div class="case__title">Search for a product by name</div><p class="case__exp"><b>Expected:</b> Only Wireless Mouse is shown for “mouse”. The count reads 1 product.</p></div>
-        <div class="case__fill"><div class="slot">What did you see?</div><div class="slot slot--status">Status</div></div></div>
-      <div class="case"><span class="case__id">TC-030</span><div><div class="case__title">Check the subtotal of several products</div><p class="case__exp"><b>Expected:</b> $19.99 + $79.99 + $149.99 = a subtotal of $249.97.</p></div>
-        <div class="case__fill"><div class="slot">What did you see?</div><div class="slot slot--status">Status</div></div></div>
-      <figcaption>A sample from the 43 starter test cases. The result columns are yours to fill in.</figcaption>
-    </figure>
+
+    <section class="try" id="try" aria-labelledby="try-h">
+      <header class="try__bar">
+        <div><h2 id="try-h">Try a tiny test run</h2><p>Three checks in an imaginary shop. Not from the kit.</p></div>
+        <span class="try__count" id="tryCount" aria-live="polite">0 of 3 recorded</span>
+      </header>
+      <div class="try__body">
+        <article class="tcase" data-answer="pass" data-good="Right. What happened matches what was expected, so the test passes." data-hint="Compare the two lines. Do they match?">
+          <p class="tcase__step">Check 1 of 3</p>
+          <h3 class="tcase__title">Add two items to the basket</h3>
+          <dl class="tcase__rows"><div><dt>Expected</dt><dd>Basket total shows $40.00</dd></div><div><dt>What happened</dt><dd>Basket total shows $40.00</dd></div></dl>
+          <div class="tcase__btns" role="group" aria-label="Record the result for check 1"><button type="button" data-status="pass">Pass</button><button type="button" data-status="fail">Fail</button><button type="button" data-status="blocked">Blocked</button></div>
+          <p class="tcase__fb" role="status"></p>
+          <button type="button" class="tcase__next" hidden>Next check</button>
+        </article>
+        <article class="tcase" data-answer="fail" data-good="Right. $55.00 is not $45.00, so it fails. Next you would write a bug report: what you did, what you expected, what happened." data-hint="The two lines are different. What does that mean for the test?">
+          <p class="tcase__step">Check 2 of 3</p>
+          <h3 class="tcase__title">Apply the code SAVE10 to a $50.00 basket</h3>
+          <dl class="tcase__rows"><div><dt>Expected</dt><dd>Total becomes $45.00</dd></div><div><dt>What happened</dt><dd>Total becomes $55.00</dd></div></dl>
+          <div class="tcase__btns" role="group" aria-label="Record the result for check 2"><button type="button" data-status="pass">Pass</button><button type="button" data-status="fail">Fail</button><button type="button" data-status="blocked">Blocked</button></div>
+          <p class="tcase__fb" role="status"></p>
+          <button type="button" class="tcase__next" hidden>Next check</button>
+        </article>
+        <article class="tcase" data-answer="blocked" data-good="Right. You can't run this test today, so it is Blocked, not Failed. A fail means the test ran and went wrong." data-hint="Could you actually run this test today?">
+          <p class="tcase__step">Check 3 of 3</p>
+          <h3 class="tcase__title">Pay with a saved card</h3>
+          <dl class="tcase__rows"><div><dt>Expected</dt><dd>Order confirmation appears</dd></div><div><dt>What happened</dt><dd>Not tried: the payment test service is switched off today</dd></div></dl>
+          <div class="tcase__btns" role="group" aria-label="Record the result for check 3"><button type="button" data-status="pass">Pass</button><button type="button" data-status="fail">Fail</button><button type="button" data-status="blocked">Blocked</button></div>
+          <p class="tcase__fb" role="status"></p>
+          <button type="button" class="tcase__next" hidden>See my run</button>
+        </article>
+        <div class="try__done" hidden>
+          <p class="try__donehead">Run complete</p>
+          <p class="chips"><span class="chip chip--pass">1 Pass</span><span class="chip chip--fail">1 Fail</span><span class="chip chip--blocked">1 Blocked</span></p>
+          <p>That is one loop of the job: read what was expected, compare it with what happened, and record it honestly. The kit gives you 43 starter test cases to practise it on.</p>
+          <div class="try__act"><a class="btn btn--navy" href="#get">See what's in the kit</a><button type="button" class="try__again">Try again</button></div>
+        </div>
+        <p class="try__static">Pass: it matched. Fail: it ran and went wrong. Blocked: it could not be run.</p>
+      </div>
+    </section>
   </div>
 </section>
 
@@ -76,25 +107,32 @@
 </aside>
 
 <section class="sec" aria-labelledby="problem-h">
-  <div class="wrap split">
-    <h2 id="problem-h">You Understand the Ideas. It's the Doing That Feels Uncertain.</h2>
-    <div class="copy">
-      <p>You can explain what a test case is. You know a bug report should be clear. Then someone hands you a real application and asks you to test it, and that confident feeling disappears.</p>
-      <p>Where do you start? What makes a test case good? How much detail does a bug report need? How do you show someone what you can actually do?</p>
-      <p>That gap is normal. Knowing about testing and doing it are different skills, and the second one only grows with practice. What most learners are missing is a safe place to practise.</p>
+  <div class="wrap">
+    <h2 id="problem-h" class="wide">You Understand the Ideas. It's the Doing That Feels Uncertain.</h2>
+    <div class="problem">
+      <ul class="voices" aria-label="Questions many learners ask">
+        <li>Where do I even start?</li>
+        <li>Is this test case any good?</li>
+        <li>How do I show someone what I can do?</li>
+      </ul>
+      <div class="copy">
+        <p>You can explain what a test case is. You know a bug report should be clear. Then someone hands you a real application and asks you to test it, and that confident feeling disappears.</p>
+        <p>That gap is normal. Knowing about testing and doing it are different skills, and the second one only grows with practice. What most learners are missing is a safe place to practise.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="sec sec--off" aria-labelledby="change-h">
   <div class="wrap">
-    <h2 id="change-h">Practice Changes How It Feels to Start.</h2>
+    <h2 id="change-h" class="wide">Practice Changes How It Feels to Start.</h2>
     <p class="lede" style="margin-top:14px">It won't make you an expert overnight. It can turn "I don't know where to begin" into "I know my first step."</p>
-    <div class="twocol">
-      <div class="box box--not"><h3>Where many learners start</h3><ul><li>Unsure how to approach a testing task</li><li>Not certain how to write a test case</li><li>Uncomfortable describing a bug</li><li>Little practical work to point to</li></ul></div>
-      <div class="box box--is"><h3>What practice builds</h3><ul><li>A step-by-step way to approach an application</li><li>Experience writing and running test cases from written requirements</li><li>A habit of documenting bugs so someone else can reproduce them</li><li>A finished practice project you can explain honestly in your own words</li></ul></div>
+    <div class="shift">
+      <div class="shift__before"><h3>Where many learners start</h3><ul><li>Unsure how to approach a testing task</li><li>Not certain how to write a test case</li><li>Uncomfortable describing a bug</li><li>Little practical work to point to</li></ul></div>
+      <div class="shift__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="shift__after"><h3>What practice builds</h3><ul><li>A step-by-step way to approach an application</li><li>Experience writing and running test cases from written requirements</li><li>A habit of documenting bugs so someone else can reproduce them</li><li>A finished practice project you can explain honestly in your own words</li></ul></div>
     </div>
-    <p style="margin-top:20px;max-width:40em;color:var(--slate)">This is practice, not a guarantee. What you gain depends on the time and care you put in.</p>
+    <p class="shift__note">This is practice, not a guarantee. What you gain depends on the time and care you put in.</p>
   </div>
 </section>
 
@@ -112,6 +150,7 @@
       <li>Bug Reporting<small>Describe what went wrong</small></li>
       <li>Final QA Report<small>Share a recommendation</small></li>
     </ol>
+    <div class="jr" id="jr" hidden></div>
     <ol class="path" aria-label="The nine guided exercises"><li><div><b>Explore the store</b></div><div class="goal">Get to know the application before testing it.</div><div class="time">20 min</div><div class="bar" aria-hidden="true"><i style="width:9.5%"></i></div></li><li><div><b>Read the requirements</b></div><div class="goal">Learn to work from written requirements.</div><div class="time">30 min</div><div class="bar" aria-hidden="true"><i style="width:14.3%"></i></div></li><li><div><b>Write test scenarios</b></div><div class="goal">Turn requirements into test ideas.</div><div class="time">30 min</div><div class="bar" aria-hidden="true"><i style="width:14.3%"></i></div></li><li><div><b>Design test cases for validation</b></div><div class="goal">Practise equivalence classes and boundary values.</div><div class="time">45 min</div><div class="bar" aria-hidden="true"><i style="width:21.4%"></i></div></li><li><div><b>Execute the starter test cases</b></div><div class="goal">Run tests exactly as written and record honest results.</div><div class="time">3&nbsp;h&nbsp;30&nbsp;min</div><div class="bar" aria-hidden="true"><i style="width:100.0%"></i></div></li><li><div><b>Report the defects you found</b></div><div class="goal">Write bug reports that someone else can reproduce.</div><div class="time">2&nbsp;h&nbsp;30&nbsp;min</div><div class="bar" aria-hidden="true"><i style="width:71.4%"></i></div></li><li><div><b>Severity versus priority</b></div><div class="goal">Understand that impact and urgency are different.</div><div class="time">20 min</div><div class="bar" aria-hidden="true"><i style="width:9.5%"></i></div></li><li><div><b>Exploratory testing session</b></div><div class="goal">Learn to investigate without a script.</div><div class="time">45 min</div><div class="bar" aria-hidden="true"><i style="width:21.4%"></i></div></li><li><div><b>Final QA report and presentation</b></div><div class="goal">Communicate results to people who were not there.</div><div class="time">3&nbsp;h&nbsp;30&nbsp;min</div><div class="bar" aria-hidden="true"><i style="width:100.0%"></i></div></li></ol>
     <p class="path-total"><span>Suggested time across nine exercises</span><span>12&nbsp;h&nbsp;40&nbsp;min</span></p>
   </div>
@@ -151,7 +190,7 @@
   <div class="wrap">
     <h2 id="files-h">Exactly What You Receive</h2>
     <p class="lede" style="margin-top:14px">Ten files, one complete project. Here is what each one is for.</p>
-    <table class="files"><thead><tr><th scope="col">File</th><th scope="col">Format</th><th scope="col">What it helps you do</th></tr></thead><tbody><tr><td>Start Here instructions</td><td>Word</td><td>Set up, learn the testing basics in plain English, then follow nine guided exercises.</td></tr><tr><td>Requirements document</td><td>Word</td><td>Learn to test from written requirements: 14 functional and 4 quality, with acceptance criteria and a message catalogue.</td></tr><tr><td>Test plan</td><td>Word</td><td>See how a testing approach is planned, with a model plan to read and adapt.</td></tr><tr><td>Test scenario template</td><td>Word</td><td>Turn requirements into test ideas, with guidance, a worked example and a table for your own scenarios.</td></tr><tr><td>Test case spreadsheet</td><td>Excel</td><td>Run 43 starter test cases, write your own in 20 spare rows, and check your coverage.</td></tr><tr><td>Bug report template</td><td>Word</td><td>Write reports others can reproduce: good and poor titles, a severity and priority guide, a worked example and a blank report.</td></tr><tr><td>Test execution workbook</td><td>Excel</td><td>Record what you ran and found, with test run, bug log and summary sheets.</td></tr><tr><td>Final QA report template</td><td>Word</td><td>Share your results and recommendation, from executive summary to evidence appendix.</td></tr><tr><td>Portfolio presentation guide</td><td>Word</td><td>Plan a 10-minute walkthrough and learn how to describe the work on a CV or profile without overstating it.</td></tr><tr><td>Northstar Market practice website</td><td>Folder</td><td>A fictional store with six products that runs on your computer, with deliberately planted problems to find.</td></tr></tbody></table>
+    <ul class="filegrid"><li><span class="fmt fmt--word">Word</span><h3>Start Here instructions</h3><p>Set up, learn the testing basics in plain English, then follow nine guided exercises.</p></li><li><span class="fmt fmt--word">Word</span><h3>Requirements document</h3><p>Learn to test from written requirements: 14 functional and 4 quality, with acceptance criteria and a message catalogue.</p></li><li><span class="fmt fmt--word">Word</span><h3>Test plan</h3><p>See how a testing approach is planned, with a model plan to read and adapt.</p></li><li><span class="fmt fmt--word">Word</span><h3>Test scenario template</h3><p>Turn requirements into test ideas, with guidance, a worked example and a table for your own scenarios.</p></li><li><span class="fmt fmt--excel">Excel</span><h3>Test case spreadsheet</h3><p>Run 43 starter test cases, write your own in 20 spare rows, and check your coverage.</p></li><li><span class="fmt fmt--word">Word</span><h3>Bug report template</h3><p>Write reports others can reproduce: good and poor titles, a severity and priority guide, a worked example and a blank report.</p></li><li><span class="fmt fmt--excel">Excel</span><h3>Test execution workbook</h3><p>Record what you ran and found, with test run, bug log and summary sheets.</p></li><li><span class="fmt fmt--word">Word</span><h3>Final QA report template</h3><p>Share your results and recommendation, from executive summary to evidence appendix.</p></li><li><span class="fmt fmt--word">Word</span><h3>Portfolio presentation guide</h3><p>Plan a 10-minute walkthrough and learn how to describe the work on a CV or profile without overstating it.</p></li><li><span class="fmt fmt--folder">Folder</span><h3>Northstar Market practice website</h3><p>A fictional store with six products that runs on your computer, with deliberately planted problems to find.</p></li></ul>
   </div>
 </section>
 
@@ -238,6 +277,88 @@ function s(){d.classList.toggle('is-on',!a&&!b)}
 new IntersectionObserver(function(e){a=e[0].isIntersecting;s()}).observe(h);
 new IntersectionObserver(function(e){b=e[0].isIntersecting;s()},{threshold:.2}).observe(g);
 s();})();
+</script>
+<script>
+(function(){
+var d=document;
+/* reading progress line under the header */
+var bar=d.getElementById('pgbar');
+function prog(){if(!bar)return;var h=d.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?Math.min(1,window.scrollY/m):0)+')'}
+window.addEventListener('scroll',prog,{passive:true});prog();
+
+/* hero: a tiny playable test run */
+var t=d.getElementById('try');
+if(t){
+  var cases=[].slice.call(t.querySelectorAll('.tcase')),done=t.querySelector('.try__done'),count=d.getElementById('tryCount'),i=0,recorded=0;
+  var show=function(n){cases.forEach(function(c,k){c.hidden=k!==n});done.hidden=true;};
+  var reset=function(){
+    i=0;recorded=0;
+    cases.forEach(function(c){
+      [].forEach.call(c.querySelectorAll('[data-status]'),function(b){b.disabled=false;b.className='';});
+      var f=c.querySelector('.tcase__fb');f.textContent='';f.className='tcase__fb';
+      c.querySelector('.tcase__next').hidden=true;
+    });
+    count.textContent='0 of 3 recorded';t.classList.remove('is-finished');show(0);
+  };
+  t.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var c=b.closest('.tcase');
+    if(c&&b.hasAttribute('data-status')){
+      var fb=c.querySelector('.tcase__fb'),st=b.getAttribute('data-status');
+      if(st===c.getAttribute('data-answer')){
+        [].forEach.call(c.querySelectorAll('[data-status]'),function(x){x.disabled=true;if(x!==b)x.classList.add('is-off');});
+        b.classList.add('is-on','s-'+st);
+        fb.textContent=c.getAttribute('data-good');fb.className='tcase__fb is-good';
+        var nx=c.querySelector('.tcase__next');nx.hidden=false;nx.focus();
+        recorded++;count.textContent=recorded+' of 3 recorded';
+      }else{
+        b.disabled=true;b.classList.add('is-miss');
+        fb.textContent='Not quite. '+c.getAttribute('data-hint');fb.className='tcase__fb is-miss';
+      }
+    }else if(c&&b.classList.contains('tcase__next')){
+      i++;
+      if(i<cases.length){show(i);var nb=cases[i].querySelector('[data-status]');if(nb)nb.focus({preventScroll:true});}
+      else{cases.forEach(function(x){x.hidden=true});done.hidden=false;t.classList.add('is-finished');var a=done.querySelector('a');if(a)a.focus({preventScroll:true});}
+    }else if(b.classList.contains('try__again')){reset();}
+  });
+  t.classList.add('is-live');show(0);
+}
+
+/* kit: step through the nine exercises */
+var ol=d.querySelector('.path'),jr=d.getElementById('jr');
+if(ol&&jr){
+  var ex=[].map.call(ol.children,function(li){
+    var tm=li.querySelector('.time').textContent.replace(/ /g,' ');
+    var h=+(tm.match(/(\d+)\s*h/)||[0,0])[1],m=+(tm.match(/(\d+)\s*min/)||[0,0])[1];
+    return{name:li.querySelector('b').textContent,goal:li.querySelector('.goal').textContent,min:h*60+m};
+  });
+  var total=ex.reduce(function(a,x){return a+x.min},0);
+  var fmt=function(m){var h=Math.floor(m/60),r=m%60;return (h?h+' h':'')+(h&&r?' ':'')+(r?r+' min':'');};
+  var cur=0;
+  jr.innerHTML='<div class="jr__nodes" role="group" aria-label="Choose an exercise">'+ex.map(function(x,k){return '<button type="button" data-k="'+k+'" aria-label="Exercise '+(k+1)+': '+x.name+'">E'+(k+1)+'</button>'}).join('')+'</div>'+
+   '<div class="jr__panel" aria-live="polite"><div class="jr__top"><p class="jr__step"></p><p class="jr__time"></p></div><h3 class="jr__name"></h3><p class="jr__goal"></p>'+
+   '<div class="jr__track" aria-hidden="true"><i></i></div><p class="jr__so"></p>'+
+   '<div class="jr__nav"><button type="button" class="jr__prev">Previous</button><button type="button" class="jr__next">Next exercise</button></div></div>';
+  var nodes=[].slice.call(jr.querySelectorAll('.jr__nodes button')),q=function(s){return jr.querySelector(s)};
+  var draw=function(){
+    var x=ex[cur],sofar=ex.slice(0,cur+1).reduce(function(a,y){return a+y.min},0);
+    nodes.forEach(function(n,k){n.className=k===cur?'is-cur':(k<cur?'is-past':'');n.setAttribute('aria-pressed',k===cur?'true':'false');});
+    q('.jr__step').textContent='Exercise '+(cur+1)+' of '+ex.length;q('.jr__time').textContent=fmt(x.min);
+    q('.jr__name').textContent=x.name;q('.jr__goal').textContent=x.goal;
+    q('.jr__track i').style.width=(sofar/total*100)+'%';
+    q('.jr__so').textContent='Suggested time so far: '+fmt(sofar)+' of '+fmt(total);
+    q('.jr__prev').disabled=cur===0;q('.jr__next').disabled=cur===ex.length-1;
+  };
+  jr.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-k'))cur=+b.getAttribute('data-k');
+    else if(b.classList.contains('jr__prev'))cur=Math.max(0,cur-1);
+    else if(b.classList.contains('jr__next'))cur=Math.min(ex.length-1,cur+1);
+    draw();
+  });
+  ol.hidden=true;jr.hidden=false;draw();
+}
+})();
 </script>
 <script src="analytics.js" defer></script>
 </body>
